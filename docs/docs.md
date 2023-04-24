@@ -35,7 +35,7 @@ Run this script, visit <http://localhost:8080/hello> and you will see "Hello Wor
 
   1. First we imported some bottle components. The `route()` decorator and the `run()` function. 
   2. The `route()` [decorator][] is used do bind a piece of code to an URL. In this example we want to answer requests to the `/hello` URL.
-  3. This function will be called every time someone hits the `/hello` URL on the web server. It is called a __handler function__.
+  3. This function will be called every time someone hits the `/hello` URL on the web server. It is called a __handler function__ or __callback__.
   4. The return value of a handler function will be sent back to the Browser.
   5. Now it is time to start the actual HTTP server. The default is a development server running on *localhost* port *8080* and serving requests until you hit __Ctrl-C__
 
@@ -44,7 +44,7 @@ Run this script, visit <http://localhost:8080/hello> and you will see "Hello Wor
 
 # Routing
 
-Routes are used to map URLs to __handler callbacks__ that generate the content for the specific URL. Bottle has a `route()` decorator to do that. You can add any number of routes to a callback.
+Routes are used to map URLs to __callbacks__ that generate the content for the specific URL. Bottle has a `route()` decorator to do that. You can add any number of routes to a callback.
 
     #!Python
     from bottle import route
@@ -56,10 +56,8 @@ Routes are used to map URLs to __handler callbacks__ that generate the content f
     @route('/hello')
     def hello():
         return "Hello World!"
-    
-As you can see, URLs and routes have nothing to do with actual files on the web server. Routes are unique names for your handler callbacks, nothing more and nothing less.
 
-URLs not matching any routes are answered by a 404 error. Exceptions within your handler callbacks will cause 500 errors. 
+As you can see, URLs and routes have nothing to do with actual files on the web server. Routes are unique names for your callbacks, nothing more and nothing less. Requests to URLs not matching any routes are answered with a 404 HTTP error. Exceptions within your handler callbacks will cause a 500 error. 
 
 
 
@@ -74,11 +72,11 @@ Possible values are `POST`, `PUT`, `DELETE`, `HEAD` or any other [HTTP request m
     from bottle import route, request
     @route('/form/submit', method='POST')
     def form_submit():
-        form_data = request.POST # see "GET and POST values"
+        form_data = request.POST
         do_something_with(form_data)
         return "Done"
 
-In this example we used `request.POST` which is described [here](#get-and-post-values)
+In this example we used `request.POST` to access POST form data. This is described [here](#get-and-post-values)
 
 
 
@@ -95,7 +93,7 @@ Static routes are fine, but URLs may carry information as well. Let's add a `:na
 
 This dynamic route matches `/hello/alice` as well as `/hello/bob`. In fact, the `:name` part of the route matches everything but a slash (`/`), so any name is possible. `/hello/bob/and/alice` or `/hellobob` won't match.
 
-Each part of the URL covered by a placeholder is provided to your handler callback as a keyword parameter.
+Each part of the URL covered by a placeholder is provided as a keyword parameter to your handler callback.
 
 
 
