@@ -1,13 +1,3 @@
-.. imported-from-upstream
-
-.. note::
-
-   Originally created by `@bottlepy <https://github.com/bottlepy>`_ in
-   `bottlepy/bottle <https://github.com/bottlepy/bottle>`_. Imported under the MIT license with the
-   original commit history, license, and credits preserved.
-
-----
-
 .. image:: https://bottlepy.org/docs/dev/_static/logo_nav.png
   :target: https://bottlepy.org/
   :alt: Bottle Logo
